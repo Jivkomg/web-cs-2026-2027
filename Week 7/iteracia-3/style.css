@@ -1,0 +1,56 @@
+body {
+    max-width: 50rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: #e8eef5;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 0.4rem;
+    font: inherit;
+}
+
+.error {
+    color: #c62828;
+    margin: 0.25rem 0 0;
+}
+
+button,
+.button-link {
+    padding: 0.4rem 0.8rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.inline-form {
+    display: inline;
+}
