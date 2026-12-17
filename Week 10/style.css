@@ -1,0 +1,183 @@
+/* ===== Стъпка 1: променливи, карти, бутон ===== */
+:root {
+    color-scheme: light dark;
+    --bg: #f5f7fa;
+    --surface: #fff;
+    --text: #1f2933;
+    --muted: #52606d;
+    --border: #cbd2d9;
+    --accent: #1a3a5c;
+    --accent-hover: #0f2540;
+    --accent-text: #fff;
+    --focus: #d97706;
+    --radius: 0.75rem;
+    --shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+    --speed: 0.2s;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+main,
+.site-header,
+.site-footer {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.plan {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform var(--speed);
+}
+
+.plan:hover {
+    transform: translateY(-0.25rem);           /* леко се повдига */
+}
+
+.button {
+    display: inline-block;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.25rem;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    line-height: 1.75rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color var(--speed);
+}
+
+.button:hover {
+    background-color: var(--accent-hover);
+}
+
+.price {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.price span {
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+h1 {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+}
+
+/* ===== Стъпка 2: подредба ===== */
+.site-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    flex: 1;
+}
+
+.menu .login {
+    margin-left: auto;                         /* бутонът „Вход“ е най-вдясно */
+}
+
+.plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.plan {
+    display: flex;
+    flex-direction: column;
+}
+
+.plan ul {
+    flex: 1;                                   /* списъкът заема свободното място */
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ===== Стъпка 3: селектори и допълнения ===== */
+.plan li {
+    padding: 0.5rem 0;
+}
+
+.plan li:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+}
+
+.plan li::before {
+    content: "✓ ";
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.plan:nth-child(2) {
+    position: relative;
+    border-color: var(--accent);
+    border-width: 2px;
+}
+
+.plan:nth-child(2)::before {
+    content: "Най-популярен";
+    position: absolute;
+    top: -0.9rem;
+    left: 1.5rem;
+    padding: 0.125rem 0.75rem;
+    border-radius: 1rem;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    font-size: 0.875rem;
+}
+
+a[href^="https"]::after {
+    content: " ↗";
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121820;
+        --surface: #1c2530;
+        --text: #e4e7eb;
+        --muted: #9aa5b1;
+        --border: #3e4c59;
+        --accent: #90c2ff;
+        --accent-hover: #b3d4ff;
+        --accent-text: #0b1b2e;
+        --focus: #fbbf24;
+        --shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --speed: 0s;
+    }
+}
